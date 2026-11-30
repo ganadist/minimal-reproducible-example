@@ -28,6 +28,7 @@ tasks
     }
 
 dependencies {
+    implementation(libs.versionparser)
 }
 
 gradlePlugin {

@@ -1,9 +1,9 @@
+import org.cthing.versionparser.gradle.GradleVersionScheme
 import org.gradle.api.GradleException
 import org.gradle.api.Plugin
 import org.gradle.api.Project
 import org.gradle.api.initialization.Settings
 import org.gradle.kotlin.dsl.extra
-import org.gradle.util.internal.VersionNumber
 
 @Suppress("unused")
 class AndroidSettingsVersionCatalogsCheckerPlugin : Plugin<Settings> {
@@ -55,8 +55,8 @@ class AndroidSettingsVersionCatalogsCheckerPlugin : Plugin<Settings> {
         if (maxVersion == null || maxVersion == "unspecified") {
             return false
         }
-        val versionNumber = VersionNumber.parse(version)
-        val maxVersionNumber = VersionNumber.parse(maxVersion)
+        val versionNumber = GradleVersionScheme.parseVersion(version)
+        val maxVersionNumber = GradleVersionScheme.parseVersion(maxVersion)
         return versionNumber > maxVersionNumber
     }
 }

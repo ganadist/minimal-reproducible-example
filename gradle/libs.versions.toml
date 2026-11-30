@@ -30,6 +30,9 @@ kotlinx-coroutines = "1.10.2"
 # https://github.com/pinterest/ktlint/releases
 ktlint = "1.0.1"
 
+# https://github.com/cthing/versionparser/releases
+versionparser = "5.2.0"
+
 # https://github.com/jacoco/jacoco/releases
 jacoco = "0.8.13"
 
@@ -60,6 +63,7 @@ desugar_jdk_libs = { module = "com.android.tools:desugar_jdk_libs", version.ref 
 junit4 = { module = "junit:junit", version.ref = "junit4" }
 
 ktlint = { module = "com.pinterest:ktlint", version.ref = "ktlint" }
+versionparser = { module = "org.cthing:versionparser", version.ref = "versionparser" }
 
 kotlin-reflect = { module = "org.jetbrains.kotlin:kotlin-reflect", version.ref = "kotlin" }
 kotlin-stdlib-jdk7 = { module = "org.jetbrains.kotlin:kotlin-stdlib-jdk7", version.ref = "kotlin" }
