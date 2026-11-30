@@ -18,6 +18,7 @@ import com.myapplication.android.builder.configureReportOutput
 import com.myapplication.android.builder.configureTest
 import com.myapplication.android.builder.configureTestDependencies
 import com.myapplication.android.builder.configureTestProjectDependencies
+import com.myapplication.android.builder.configureTestSuite
 import com.myapplication.android.builder.getProperty
 import com.myapplication.android.builder.hasAppPlugin
 import org.gradle.api.JavaVersion
@@ -61,6 +62,7 @@ class AndroidBuilderPlugin : Plugin<Project> {
                     configureTest()
                     configureJacoco()
                     configureReportOutput()
+                    configureTestSuite()
                     configureJava(bytecodeVersion)
                     configureKotlin(bytecodeVersion)
                     configureJetpackCompose()

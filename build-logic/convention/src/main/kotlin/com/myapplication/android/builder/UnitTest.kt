@@ -24,6 +24,7 @@ private val testFilterMap =
 internal fun Project.configureTest() {
     val hasDynamicFeatureModulePlugin = pluginManager.hasPlugin("com.android.dynamic-feature")
     val hasBaselineProfilePlugin = pluginManager.hasPlugin("androidx.baselineprofile")
+    val hasTestPlugin = pluginManager.hasPlugin(Const.ANDROID_TEST_PLUGIN_ID)
     val androidTestApiLevel = getProperty("build.androidtest.sdk").toIntOrZero()
 
     val variantFilterHostTest =
@@ -143,9 +144,7 @@ internal fun Project.configureTest() {
 
     componentsExtension.apply {
         beforeVariants(selector().all()) { variant ->
-            val allowHostTest =
-                variant.name in Const.ALLOWED_DEBUG_ONLY_VARIANTS ||
-                    !variantFilterHostTest
+            val allowHostTest = !variantFilterHostTest || true
             val allowDeviceTest =
                 variant.name in Const.ALLOWED_DEBUG_ONLY_VARIANTS ||
                     !variantFilterDeviceTest

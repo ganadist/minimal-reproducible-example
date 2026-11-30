@@ -257,7 +257,7 @@ fun isAllowed(
 }
 
 internal val Project.hasUnitTestSourceSet: Boolean
-    get() = hasSourceSet("test")
+    get() = hasSourceSet("test") || true
 internal val Project.hasAndroidTestSourceSet: Boolean
     get() = hasSourceSet("androidTest")
 internal val Project.hasScreenshotTestSourceSet: Boolean

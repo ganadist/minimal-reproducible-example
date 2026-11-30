@@ -3,8 +3,10 @@
 # https://developer.android.com/studio/releases/gradle-plugin
 android-gradle = "unspecified"
 
+screenshot-gradle = "0.0.1-alpha16"
+
 # https://developer.android.com/studio/preview/compose-screenshot-testing-release-notes?hl=en
-screenshot-validation = "0.0.1-alpha16"
+screenshot-validation = "0.0.1-alpha17"
 
 # https://r8.googlesource.com/r8/+refs
 r8 = "unspecified"
@@ -40,6 +42,9 @@ jacoco = "0.8.13"
 # https://junit.org/junit4/
 junit4 = "4.13.2"
 
+# https://docs.junit.org/current/release-notes.html
+junit = "6.1.3"
+
 # https://github.com/mockito/mockito/releases
 mockito-core = '5.16.0'
 
@@ -47,8 +52,7 @@ mockito-core = '5.16.0'
 mockito-kotlin = '5.4.0'
 
 # https://github.com/robolectric/robolectric/releases/
-robolectric = "4.17"
-
+robolectric = "4.19-beta-1"
 
 [libraries]
 r8 = { module = "com.android.tools:r8", version.ref = "r8" }
@@ -56,13 +60,22 @@ android-gradle = { module = "com.android.tools.build:gradle", version.ref = "and
 kotlin-gradle = { module = "org.jetbrains.kotlin:kotlin-gradle-plugin", version.ref = "kotlin" }
 ksp-gradle = { module = "com.google.devtools.ksp:symbol-processing-gradle-plugin", version.ref = "ksp"}
 gradle-develocity = { module = "com.gradle:develocity-gradle-plugin", version.ref = "gradle-develocity" }
-compose-screenshot-gradle = { module = "com.android.compose.screenshot:com.android.compose.screenshot.gradle.plugin", version.ref = "screenshot-validation" }
+compose-screenshot-gradle = { module = "com.android.compose.screenshot:com.android.compose.screenshot.gradle.plugin", version.ref = "screenshot-gradle" }
 screenshot-validation-api = { module = "com.android.tools.screenshot:screenshot-validation-api", version.ref = "screenshot-validation"}
 
 bundletool = { module = "com.android.toos.build:bundletool", version.ref = "bundletool" }
 desugar_jdk_libs = { module = "com.android.tools:desugar_jdk_libs", version.ref = "desugar" }
 
 junit4 = { module = "junit:junit", version.ref = "junit4" }
+
+junit-platform-engine = { module = "org.junit.platform:junit-platform-engine", version.ref = "junit" }
+junit-platform-launcher = { module = "org.junit.platform:junit-platform-launcher", version.ref = "junit" }
+junit-platform-reporting = { module = "org.junit.platform:junit-platform-reporting", version.ref = "junit" }
+
+junit-jupiter-api = { module = "org.junit.jupiter:junit-jupiter-api", version.ref = "junit" }
+junit-jupiter-engine = { module = "org.junit.jupiter:junit-jupiter-engine", version.ref = "junit" }
+
+junit-vintage-engine = { module = "org.junit.vintage:junit-vintage-engine", version.ref = "junit" }
 
 ktlint = { module = "com.pinterest:ktlint", version.ref = "ktlint" }
 versionparser = { module = "org.cthing:versionparser", version.ref = "versionparser" }
@@ -71,6 +84,7 @@ kotlin-reflect = { module = "org.jetbrains.kotlin:kotlin-reflect", version.ref =
 kotlin-stdlib-jdk7 = { module = "org.jetbrains.kotlin:kotlin-stdlib-jdk7", version.ref = "kotlin" }
 kotlin-stdlib-jdk8 = { module = "org.jetbrains.kotlin:kotlin-stdlib-jdk8", version.ref = "kotlin" }
 kotlin-test-junit =  { module = "org.jetbrains.kotlin:kotlin-test-junit", version.ref = "kotlin"}
+kotlin-test-junit5 =  { module = "org.jetbrains.kotlin:kotlin-test-junit5", version.ref = "kotlin"}
 
 kotlinx-coroutines-android = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-android", version.ref = "kotlinx-coroutines" }
 kotlinx-coroutines-test = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-test", version.ref = "kotlinx-coroutines" }
@@ -82,6 +96,7 @@ mockito-inline = { module = "org.mockito:mockito-inline", version.ref = "mockito
 mockito-kotlin = { module = "org.mockito.kotlin:mockito-kotlin", version.ref = "mockito-kotlin" }
 
 robolectric = { module = "org.robolectric:robolectric", version.ref = "robolectric" }
+robolectric-junit-platform = { module = "org.robolectric:junit-platform", version.ref = "robolectric" }
 
 [plugins]
 android-app = { id = "com.android.application", version.ref = "android-gradle" }
@@ -90,7 +105,7 @@ android-kmp-lib = { id = "com.android.kotlin.multiplatform.library", version.ref
 android-lint = { id = "com.android.lint", version.ref = "android-gradle" }
 android-dfm = { id = "com.android.dynamic-feature", version.ref = "android-gradle" }
 android-test = { id = "com.android.test", version.ref = "android-gradle" }
-screenshot-testing = { id = "com.android.compose.screenshot", version.ref = "screenshot-validation" }
+screenshot-testing = { id = "com.android.compose.screenshot", version.ref = "screenshot-gradle" }
 kotlin-android = { id = "org.jetbrains.kotlin.android", version.ref = "kotlin" }
 kotlin-compose = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
 kotlin-kapt = { id = "org.jetbrains.kotlin.kapt", version.ref = "kotlin" }
@@ -100,3 +115,12 @@ kmp = { id = "org.jetbrains.kotlin.multiplatform", version.ref = "kotlin" }
 
 gradle-develocity = { id = "com.gradle.develocity", version.ref = "gradle-develocity" }
 ksp = { id = "com.google.devtools.ksp", version.ref = "ksp" }
+
+[bundles]
+junit = ["kotlin-test-junit5", "kotlinx-coroutines-test", "mockito-core", "mockito-kotlin"]
+junit4 = ["kotlin-test-junit", "kotlinx-coroutines-test", "mockito-core", "mockito-kotlin"]
+robolectric = ["kotlin-test-junit5", "kotlinx-coroutines-test", "mockito-core", "mockito-kotlin", "robolectric", "robolectric-junit-platform"]
+
+jupiter-engine = ["junit-jupiter-engine", "junit-platform-launcher"]
+vintage-engine = ["junit-vintage-engine", "junit-platform-launcher"]
+robolectric-engine = ["robolectric-junit-platform", "junit-platform-launcher"]

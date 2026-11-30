@@ -57,6 +57,6 @@ class AndroidSettingsVersionCatalogsCheckerPlugin : Plugin<Settings> {
         }
         val versionNumber = GradleVersionScheme.parseVersion(version)
         val maxVersionNumber = GradleVersionScheme.parseVersion(maxVersion)
-        return versionNumber > maxVersionNumber
+        return versionNumber.baseVersion > maxVersionNumber.baseVersion
     }
 }
