@@ -70,74 +70,8 @@ internal fun Project.configureTest() {
                     }
                 }
             }
-
-            // https://docs.gradle.org/current/dsl/org.gradle.api.tasks.testing.Test.html#N281DB
-            // These values can be adjusted on Jenkins job configuration
-            val testMaxForks = getProperty("build.unittest.maxforks", "0").toIntOrZero()
-            val testForkEvery = getProperty("build.unittest.forkevery", "8").toLong()
-            val testHeapSizeMin = getProperty("build.unittest.heapsize.min", "1g")
-            val testHeapSizeMax = getProperty("build.unittest.heapsize.max", "6g")
-            val testEnableLogging = getProperty("build.unittest.logging", "true").toBoolean()
-            val testJvmArgs =
-                mutableListOf(
-                    // https://developer.android.com/build/optimize-your-build#experiment-with-the-jvm-parallel-garbage-collector
-                    "-XX:+UseParallelGC",
-                    // https://github.com/robolectric/robolectric/issues/7456
-                    "--add-opens=java.base/java.lang=ALL-UNNAMED",
-                    "--add-opens=java.base/java.util=ALL-UNNAMED",
-                    // https://github.com/raphw/byte-buddy/issues/612#issuecomment-463618016
-                    "-Djdk.attach.allowAttachSelf=true",
-                    // https://github.com/mockito/mockito/issues/3037#issuecomment-1588199599
-                    "-XX:+EnableDynamicAgentLoading",
-                ).apply {
-                    val jvmArgsFromProperty = getProperty("build.unittest.jvmargs")
-                    if (jvmArgsFromProperty.isNotBlank()) {
-                        addAll(jvmArgsFromProperty.split(" "))
-                    }
-                }
-
-            /**
-             * JUnit4 Size filter which is similar with instrumentation test.
-             * https://github.com/junit-team/junit4/wiki/Categories
-             * https://developer.android.com/training/testing/instrumented-tests/androidx-test-libraries/runner?hl=en#filter-tests
-             */
-            val testSize = getProperty("build.testRunnerArguments.size")
-            val testFilter = testFilterMap[testSize] ?: ""
             unitTests.all {
-                it.useJUnit {
-                    if (testFilter.isNotEmpty()) {
-                        includeCategories(testFilter)
-                    }
-                }
-
-                if (testMaxForks == 0) {
-                    it.maxParallelForks =
-                        (Runtime.getRuntime().availableProcessors() / 2).coerceAtLeast(1)
-                } else {
-                    it.maxParallelForks = testMaxForks
-                }
-                it.minHeapSize = testHeapSizeMin
-                it.maxHeapSize = testHeapSizeMax
-                it.jvmArgs = testJvmArgs
-
-                it.setForkEvery(testForkEvery)
-
-                if (testEnableLogging) {
-                    it.testLogging {
-                        events("standardOut", "started", "passed", "failed", "skipped")
-                        showCauses = true
-                        showExceptions = true
-                        showStackTraces = true
-                    }
-                    it.systemProperty("robolectric.logging", "stdout")
-                }
-
-                val roboDependencyUrlProp = "robolectric.dependency.repo.url"
-                val mavenCentralUrl = project.extra["MAVEN_CENTRAL_URL"] as String
-                it.systemProperty(
-                    roboDependencyUrlProp,
-                    mavenCentralUrl,
-                )
+                configureTestTask(it)
             }
         }
     }

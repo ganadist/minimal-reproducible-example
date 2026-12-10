@@ -22,6 +22,12 @@ object Const {
     const val KOTLIN_ANDROID_PLUGIN_ID = "org.jetbrains.kotlin.android"
     const val KOTLIN_COMPOSE_PLUGIN_ID = "org.jetbrains.kotlin.plugin.compose"
 
+    const val JUNIT_TESTSUITE_NAME = "junitTest"
+    const val ROBO_TESTSUITE_NAME = "roboTest"
+    const val SCREENSHOT_TESTSUITE_NAME = "screenshotTest"
+
+    const val HOSTSIDE_RUNNER_ARGUMENTS_PREFIX = "android.testHostsideRunnerArguments."
+
     val BUILD_TYPES = setOf("debug", "releaseDebuggable", "release")
     val BUILD_FLAVORS =
         setOf(

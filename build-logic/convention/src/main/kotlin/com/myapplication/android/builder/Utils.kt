@@ -29,6 +29,51 @@ internal typealias DeprecatedManagedDeviceInstrumentationTestTask =
 typealias DeprecatedDeviceProviderInstrumentTestTask =
     com.android.build.gradle.internal.tasks.DeviceProviderInstrumentTestTask
 
+
+internal class ProjectFacts(private val project: Project) {
+    val hasUnitTestSourceSet: Boolean by lazy {
+        project.computeHasSourceSet("test")
+    }
+    val hasAndroidTestSourceSet: Boolean by lazy {
+        project.computeHasSourceSet("androidTest")
+    }
+    val hasScreenshotTestSourceSet: Boolean by lazy {
+        project.computeHasSourceSet("screenshotTest")
+    }
+
+    val hasScreenshotTestKotlinSourceSet: Boolean by lazy {
+        project.computeHasKotlinSourceSet(Const.SCREENSHOT_TESTSUITE_NAME)
+    }
+    val hasJunitTestKotlinSourceSet: Boolean by lazy {
+        project.computeHasKotlinSourceSet(Const.JUNIT_TESTSUITE_NAME)
+    }
+    val hasRoboTestKotlinSourceSet: Boolean by lazy {
+        project.computeHasKotlinSourceSet(Const.ROBO_TESTSUITE_NAME)
+    }
+}
+
+private fun Project.computeHasSourceSet(sourceSet: String): Boolean =
+    providers.of(HasSourceFiles::class.java) {
+        parameters.sourceDirectories.from(
+            Const.SRC_DIRS.map {
+                layout.projectDirectory.dir("src/$sourceSet/$it")
+            }
+        )
+    }.get()
+
+private fun Project.computeHasKotlinSourceSet(sourceSet: String): Boolean =
+    providers.of(HasSourceFiles::class.java) {
+        parameters.sourceDirectories.from(
+            layout.projectDirectory.dir("src/$sourceSet/kotlin")
+        )
+    }.get()
+
+private const val PROJECT_FACTS_EXTENSION_NAME = "lineProjectFacts"
+
+private val Project.facts: ProjectFacts
+    get() = extensions.findByName(PROJECT_FACTS_EXTENSION_NAME) as? ProjectFacts
+        ?: ProjectFacts(this).also { extensions.add(PROJECT_FACTS_EXTENSION_NAME, it) }
+
 internal fun AndroidExtension.defaultConfig(action: DefaultConfig.() -> Unit) {
     when (this) {
         is LibraryExtension -> {
@@ -63,14 +108,14 @@ internal val Project.hasAppPlugin: Boolean
 internal val Project.hasTestPlugin: Boolean
     get() = pluginManager.hasPlugin(Const.ANDROID_TEST_PLUGIN_ID)
 
-internal val Project.androidExtension: AndroidExtension
+internal val Project.commonExtension: AndroidExtension
     get() = extensions.getByType(CommonExtension::class.java)
 
 internal val Project.componentsExtension: AndroidComponentsExtension<*, *, *>
     get() = extensions.getByType(AndroidComponentsExtension::class.java)
 
 internal fun Project.android(block: AndroidExtension.() -> Unit) {
-    androidExtension.block()
+    commonExtension.block()
 }
 
 internal val Project.libs: VersionCatalog
@@ -257,15 +302,15 @@ fun isAllowed(
 }
 
 internal val Project.hasUnitTestSourceSet: Boolean
-    get() = hasSourceSet("test") || true
+    get() = facts.hasUnitTestSourceSet
 internal val Project.hasAndroidTestSourceSet: Boolean
-    get() = hasSourceSet("androidTest")
+    get() = facts.hasAndroidTestSourceSet
 internal val Project.hasScreenshotTestSourceSet: Boolean
-    get() = hasSourceSet("screenshotTest")
+    get() = facts.hasScreenshotTestSourceSet
 
-private fun Project.hasSourceSet(sourceSet: String): Boolean =
-    !Const.SRC_DIRS.all {
-        project.layout.projectDirectory
-            .dir("src/$sourceSet/$it")
-            .asFileTree.isEmpty
-    }
+internal val Project.hasScreenshotTestKotlinSourceSet: Boolean
+    get() = facts.hasScreenshotTestKotlinSourceSet
+internal val Project.hasJunitTestKotlinSourceSet: Boolean
+    get() = facts.hasJunitTestKotlinSourceSet
+internal val Project.hasRoboTestKotlinSourceSet: Boolean
+    get() = facts.hasRoboTestKotlinSourceSet

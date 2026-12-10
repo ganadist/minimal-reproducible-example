@@ -91,7 +91,9 @@ kotlinx-coroutines-test = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-t
 kotlinx-coroutines-rx2 = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-rx2", version.ref = "kotlinx-coroutines" }
 kotlinx-coroutines-rx3 = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-rx3", version.ref = "kotlinx-coroutines" }
 
+mockito-bom = { module = "org.mockito:mockito-bom", version.ref = "mockito-core" }
 mockito-core = { module = "org.mockito:mockito-core", version.ref = "mockito-core" }
+mockito-junit-jupiter = { module = "org.mockito:mockito-junit-jupiter", version = "mockito-core"}
 mockito-inline = { module = "org.mockito:mockito-inline", version.ref = "mockito-core" }
 mockito-kotlin = { module = "org.mockito.kotlin:mockito-kotlin", version.ref = "mockito-kotlin" }
 
@@ -117,9 +119,9 @@ gradle-develocity = { id = "com.gradle.develocity", version.ref = "gradle-develo
 ksp = { id = "com.google.devtools.ksp", version.ref = "ksp" }
 
 [bundles]
-junit = ["kotlin-test-junit5", "kotlinx-coroutines-test", "mockito-core", "mockito-kotlin"]
+junit = ["kotlin-test-junit5", "kotlinx-coroutines-test", "mockito-core", "mockito-junit-jupiter", "mockito-kotlin"]
 junit4 = ["kotlin-test-junit", "kotlinx-coroutines-test", "mockito-core", "mockito-kotlin"]
-robolectric = ["kotlin-test-junit5", "kotlinx-coroutines-test", "mockito-core", "mockito-kotlin", "robolectric", "robolectric-junit-platform"]
+robolectric = ["kotlin-test-junit5", "kotlinx-coroutines-test", "mockito-core", "mockito-kotlin", "mockito-junit-jupiter", "robolectric", "robolectric-junit-platform"]
 
 jupiter-engine = ["junit-jupiter-engine", "junit-platform-launcher"]
 vintage-engine = ["junit-vintage-engine", "junit-platform-launcher"]
