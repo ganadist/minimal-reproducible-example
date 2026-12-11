@@ -175,6 +175,11 @@ internal fun Project.getTestSuiteUnavailableReason(testsuiteName: String): Strin
 
 private fun Project.configureTestSuiteOptions() {
     val unitTestApiLevel = getProperty("build.unittest.unittest.sdk").toIntOrZero()
+    val testSuiteVariants = getProperty("build.testsuite.variants").split(",").map {
+        it.trim()
+    }.filter {
+        it.isNotEmpty()
+    }
 
     // https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#mockito-instrumentation
     val mockitoAgentArguments: TestSuiteMockitoAgentArgumentProvider by lazy {
@@ -272,7 +277,7 @@ private fun Project.configureTestSuiteOptions() {
             }
 
             customSuites.forEach { suite ->
-                suite.targetVariants += setOf("release")
+                suite.targetVariants += testSuiteVariants
                 suite.targets.maybeCreate("default")
                 suite.codeCoverage = true
                 suite.configureTestTasks {
